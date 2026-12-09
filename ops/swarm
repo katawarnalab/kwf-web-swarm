@@ -9,6 +9,7 @@
 #   swarm check                   read-only pre-flight
 set -euo pipefail
 
+export PATH="$HOME/.local/bin:$PATH"   # non-login shells miss claude, codex and hc
 REPO=${SWARM_REPO:-/home/kwf-admin/kwf-web-swarm}
 ROSTER=$REPO/roster
 CONF=${SWARM_CONF:-/home/kwf-admin/.config/kwf-web-swarm/swarm.env}
@@ -59,16 +60,17 @@ agent_cmd() { # seat runtime mode
   esac
 }
 
-screen() { "$HC" read "$1" --lines 30 2>/dev/null; }
+# Capture first: piping into grep -q under pipefail can turn a match into a failure (SIGPIPE).
+shows() { local out; out=$("$HC" read "$1" --lines 30 2>/dev/null || true); grep "${3:--F}" -q -- "$2" <<<"$out"; }
 # Type into Codex only when its input line is on screen, then require the text to show.
 send_codex() { # seat text seen
   local _
   for _ in $(seq 60); do
     sleep "$POLL"
-    screen "$1" | grep -qF 'Ask Codex to do anything' || continue
+    shows "$1" 'Ask Codex to do anything' || continue
     "$HC" send "$1" "$2" >/dev/null 2>&1 && break
   done
-  for _ in $(seq 15); do sleep "$POLL"; screen "$1" | grep -qF -- "$3" && return 0; done
+  for _ in $(seq 15); do sleep "$POLL"; shows "$1" "$3" && return 0; done
   echo "swarm: $1: '$2' not seen on screen" >&2; return 1
 }
 
@@ -90,11 +92,11 @@ start() { # seat runtime-override mode
   fi
   if [ "$rt" = agy ] && [ "$3" = fresh ]; then
     for _ in $(seq 60); do
-      if record "$s" | jq -e '.status.app == "antigravity" and .status.state == "idle"' >/dev/null 2>&1 || screen "$s" | grep -qE 'Antigravity CLI|> '; then break; fi
+      if record "$s" | jq -e '.status.app == "antigravity" and .status.state == "idle"' >/dev/null 2>&1 || shows "$s" 'Antigravity CLI|> ' -E; then break; fi
       sleep "$POLL"
     done
     "$HC" send "$s" "$(first_msg "$s")" >/dev/null
-    for _ in $(seq 15); do sleep "$POLL"; screen "$s" | grep -qF "You are $s." && return 0; done
+    for _ in $(seq 15); do sleep "$POLL"; shows "$s" "You are $s." && return 0; done
     echo "swarm: $s: first message not seen on screen" >&2; return 1
   fi
 }

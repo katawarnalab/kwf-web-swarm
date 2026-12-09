@@ -1,6 +1,6 @@
 # KWF Web Swarm — Governance
 
-`kwf-web-swarm` · v1.0 candidate · Operational rules mapped by `c1-gb` 2026-12-10 (`c-031`) · Awaiting Diaz's final confirmation
+`kwf-web-swarm` · v1.0 · Operational rules mapped by `c1-gb` (`c-031`) · Confirmed by Diaz 2026-12-10 (`go: c-032`)
 
 ## 1. Authority and purpose
 

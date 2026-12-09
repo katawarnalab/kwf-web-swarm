@@ -3,12 +3,12 @@
 As of 2026-12-10 WIB, written by `c1-gb` at build (`c-031`). The Producer owns this file from first start. Check the live repo and services before acting.
 
 ## Now
-- Repo and launcher built (`c-031`). No seat started. First start is `c-032`, not yet asked.
+- Repo and launcher built (`c-031`) and pushed. First start 2026-12-10 (`c-032`): k1-orc, k2-cd, k3-strat, k4-editorial. Commissioning tests not yet run.
 - Website repo `~/katawarna-web-dev`: `main` clean at `9c73e16` on 2026-12-10. Services up: dev 5000, prototype 4000, review 4100, Hugo preview 4200.
-- Old seats `k2`-`k5` closed 2026-12-10. Still open: old lead `t13`, recovery session `t14`, bare shells `k6-agy`, `k7-codex`, `k8-cc`.
+- All old seats and terminals closed 2026-12-10. Old lead helper report saved to `~/recce/notes/k1-lead-lanes-report.md`.
 
 ## Waiting on Diaz
-- Final confirmation of `GOVERNANCE.md`.
+- Commissioning: the first real editorial assignment.
 - Seat runtimes in `roster`.
 
 ## CD holds

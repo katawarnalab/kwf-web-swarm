@@ -1,0 +1,5 @@
+.run/
+.claude/settings.local.json
+*.zip
+*.tar.gz
+*.tgz

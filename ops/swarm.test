@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Tests for ops/swarm against a fake hc. Run: ops/swarm.test
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d); pass=0; fail=0
+trap 'rm -rf "$T"' EXIT
+cat > "$T/hc" <<'H'
+#!/usr/bin/env bash
+M=$MOCK; cmd=$1; shift
+case $cmd in
+  get) [ -f "$M/$1" ] && cat "$M/$1" ;;
+  run) while [ "$1" != --name ]; do shift; done; echo '{"state":"live","status":{"app":"claude-code","state":"idle"}}' > "$M/$2"; echo "$*" >> "$M/runlog" ;;
+  send) echo "$1: $2" >> "$M/sent"
+        if [ -f "$M/$1.ack" ] && [[ $2 =~ echo\ ([^ ]+)\ \>\ ([^ ]+) ]]; then echo "${BASH_REMATCH[1]}" > "${BASH_REMATCH[2]}"; fi ;;
+  read) cat "$M/sent" 2>/dev/null; echo "Ask Codex to do anything · $1 ·" ;;
+  kill) [ -f "$M/$1.stuck" ] || rm -f "$M/$1" ;;
+  keep|rm) ;;
+esac
+H
+chmod +x "$T/hc"
+setup() {
+  rm -rf "$T/repo" "$T/m"; mkdir -p "$T/repo/roles" "$T/m"; cp "$HERE/../roster" "$T/repo/roster"
+  printf 'SPACE=s\nTAB_LEAD=a\nTAB_EDITORIAL=b\nTAB_CREATIVE=c\nTAB_TECH=d\n' > "$T/conf"
+}
+seat() { echo "{\"state\":\"live\",\"address\":\"${3:-t1}\",\"status\":{\"app\":\"$2\",\"state\":\"${4:-idle}\"}}" > "$T/m/$1"; }
+sw() { env -u HC_TERMINAL_ID -u HC_TERMINAL_NAME ${EXTRA:-} MOCK="$T/m" SWARM_HC="$T/hc" SWARM_REPO="$T/repo" SWARM_CONF="$T/conf" SWARM_HOST="$(hostname)" SWARM_USER="$(whoami)" SWARM_POLL=0.05 SWARM_TIMEOUT=1 "$HERE/swarm" "$@" > "$T/out" 2>&1; rc=$?; }
+t() { if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $1"; sed 's/^/    /' "$T/out"; fail=$((fail+1)); fi; }
+up_n() { ls "$T/m" | grep -c '^k[0-9][^.]*$'; }
+
+setup; sw up;                         t up_starts_only_on_seats '[ $rc = 0 ] && [ $(up_n) = 4 ]'
+setup; seat k1-orc ""; sw up;         t up_replaces_bare_shell '[ $rc = 0 ] && grep -q "k1-orc: started" "$T/out"'
+setup; sw up extra;                   t up_refuses_args '[ $rc = 2 ]'
+setup; seat k7-builder claude-code; EXTRA="HC_TERMINAL_NAME=k7-builder" sw stop k7-builder; t self_stop_by_name '[ $rc = 2 ] && [ -f "$T/m/k7-builder" ]'
+setup; seat k2-cd claude-code t9; EXTRA="HC_TERMINAL_ID=t9" sw restart k2-cd; t self_restart_by_pane '[ $rc = 2 ] && [ -f "$T/m/k2-cd" ]'
+setup; seat k2-cd claude-code; sw restart k2-cd gpt; t typo_never_stops '[ $rc = 2 ] && [ -f "$T/m/k2-cd" ]'
+setup; sw restart k5-art;             t restart_starts_off_seat '[ $rc = 0 ] && [ -f "$T/m/k5-art" ]'
+setup; seat k2-cd claude-code t1 working; sw stop k2-cd; t busy_stop_refused '[ $rc = 3 ] && [ -f "$T/m/k2-cd" ]'
+setup; seat k1-orc claude-code; seat k2-cd claude-code; touch "$T/m/k1-orc.ack" "$T/m/k2-cd.ack"; sw down
+t down_clean_lead_last '[ $rc = 0 ] && [ $(up_n) = 0 ] && [ "$(grep -c . "$T/m/sent")" = 2 ] && tail -1 "$T/m/sent" | grep -q "^k1-orc:.*STATE"'
+setup; seat k1-orc claude-code; seat k2-cd claude-code; touch "$T/m/k1-orc.ack"; sw down
+t down_unconfirmed_left_running '[ $rc = 1 ] && [ -f "$T/m/k2-cd" ] && [ -f "$T/m/k1-orc" ] && grep -q "k2-cd did not confirm" "$T/out"'
+setup; seat k2-cd claude-code; sw down --force;  t down_force_reports '[ $rc = 1 ] && [ $(up_n) = 0 ] && grep -q "did NOT confirm" "$T/out"'
+setup; seat k2-cd claude-code t1 working; touch "$T/m/k2-cd.ack"; sw down; t down_busy_left_running '[ $rc = 1 ] && [ -f "$T/m/k2-cd" ]'
+setup; seat k2-cd ""; sw down;                   t down_never_types_into_shell '[ $rc = 0 ] && [ ! -f "$T/m/sent" ] && [ ! -f "$T/m/k2-cd" ]'
+setup; seat k2-cd claude-code; touch "$T/m/k2-cd.stuck"; sw stop k2-cd; t stuck_seat_reported '[ $rc = 1 ] && grep -q "FAILED to stop" "$T/out"'
+setup; rm "$T/conf"; seat k2-cd claude-code; sw restart k2-cd; t no_conf_no_stop '[ $rc = 1 ] && [ -f "$T/m/k2-cd" ]'
+setup; sw restart k6-copy;            t codex_start_renames_then_briefs '[ $rc = 0 ] && grep -q "k6-copy: /rename k6-copy" "$T/m/sent"'
+echo "SUMMARY: $pass passed, $fail failed"; [ $fail = 0 ]

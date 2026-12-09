@@ -1,0 +1,221 @@
+#!/usr/bin/env bash
+# swarm: the KWF web swarm on kwf-web-dev. Run as kwf-admin.
+#   swarm up                      start every seat marked on that isn't running, fresh
+#   swarm down [--force]          every running seat saves and confirms, lead last, then stops
+#   swarm stop <seat> [--force]   stop one seat
+#   swarm restart <seat> [rt]     clean start for one seat (also starts an off seat); rt = claude|codex|agy
+#   swarm resume <seat>           crash recovery only: opens the runtime's session picker
+#   swarm status                  seats: runtime, roster, now
+#   swarm check                   read-only pre-flight
+set -euo pipefail
+
+REPO=${SWARM_REPO:-/home/kwf-admin/kwf-web-swarm}
+ROSTER=$REPO/roster
+CONF=${SWARM_CONF:-/home/kwf-admin/.config/kwf-web-swarm/swarm.env}
+HC=${SWARM_HC:-hc}
+LEAD=k1-orc
+RUN=$REPO/.run
+POLL=${SWARM_POLL:-2}
+TIMEOUT=${SWARM_TIMEOUT:-300}
+
+[ "$(hostname)" = "${SWARM_HOST:-katawarna-web-dev}" ] || { echo "swarm: run on kwf-web-dev"; exit 1; }
+[ "$(whoami)" = "${SWARM_USER:-kwf-admin}" ] || { echo "swarm: run as kwf-admin"; exit 1; }
+[ -f "$ROSTER" ] || { echo "swarm: missing $ROSTER"; exit 1; }
+# shellcheck source=/dev/null
+[ ! -f "$CONF" ] || . "$CONF"
+
+seats() { awk '!/^#/ && NF>=5 {print $1}' "$ROSTER"; }
+field() { awk -v s="$1" -v f="$2" '!/^#/ && $1==s {print $f}' "$ROSTER"; }
+record() { "$HC" get "$1" --json 2>/dev/null; }
+exists() { record "$1" | jq -e '.state == "live"' >/dev/null 2>&1; }
+is_agent() { record "$1" | jq -e '.state == "live" and (.status.app // "") != ""' >/dev/null 2>&1; }
+is_working() { record "$1" | jq -e '.status.state == "working"' >/dev/null 2>&1; }
+
+known() { [ -n "$(field "$1" 1)" ] || { echo "swarm: unknown seat $1 (see $ROSTER)"; exit 2; }; }
+not_self() {
+  local addr=""
+  if [ "${HC_TERMINAL_NAME:-}" = "$1" ]; then echo "swarm: $1 cannot stop or restart itself; run from another terminal"; exit 2; fi
+  if [ -n "${HC_TERMINAL_ID:-}" ]; then
+    addr=$(record "$1" | jq -r '.address // empty' 2>/dev/null || true)
+    [ "$HC_TERMINAL_ID" != "$addr" ] || { echo "swarm: run this command from another terminal"; exit 2; }
+  fi
+}
+
+tab_id() { case "$1" in lead) echo "${TAB_LEAD:-}" ;; editorial) echo "${TAB_EDITORIAL:-}" ;; creative) echo "${TAB_CREATIVE:-}" ;; technical) echo "${TAB_TECH:-}" ;; esac; }
+
+CODEX_TUI="-c $(printf %q 'tui.status_line=["model-with-reasoning","context-used","current-dir","thread-title","five-hour-limit","weekly-limit"]') -c tui.status_line_use_colors=true"
+
+first_msg() { echo "You are $1. Read $REPO/AGENTS.md and start up as $REPO/GOVERNANCE.md section 6 says."; }
+
+agent_cmd() { # seat runtime mode
+  case "$2:$3" in
+    claude:fresh)  echo "claude --name kwf-$1 $(printf %q "$(first_msg "$1")")" ;;
+    claude:resume) echo "claude --resume" ;;   # all seats share one folder: --continue could pick another seat
+    codex:fresh)   echo "codex $CODEX_TUI" ;;
+    codex:resume)  echo "codex $CODEX_TUI resume" ;;
+    agy:fresh)     echo "agy" ;;
+    agy:resume)    echo "swarm: agy has no safe per-seat resume; use restart" >&2; return 2 ;;
+    *) echo "swarm: unknown runtime $2" >&2; return 2 ;;
+  esac
+}
+
+screen() { "$HC" read "$1" --lines 30 2>/dev/null; }
+# Type into Codex only when its input line is on screen, then require the text to show.
+send_codex() { # seat text seen
+  local _
+  for _ in $(seq 60); do
+    sleep "$POLL"
+    screen "$1" | grep -qF 'Ask Codex to do anything' || continue
+    "$HC" send "$1" "$2" >/dev/null 2>&1 && break
+  done
+  for _ in $(seq 15); do sleep "$POLL"; screen "$1" | grep -qF -- "$3" && return 0; done
+  echo "swarm: $1: '$2' not seen on screen" >&2; return 1
+}
+
+start() { # seat runtime-override mode
+  local s=$1 rt cmd tab labels=() _
+  rt=${2:-$(field "$s" 2)}
+  [ -n "${SPACE:-}" ] || { echo "swarm: missing $CONF (SPACE and TAB_ ids)"; return 1; }
+  tab=$(tab_id "$(field "$s" 3)")
+  [ -n "$tab" ] || { echo "swarm: $s: no tab id for '$(field "$s" 3)' in $CONF"; return 1; }
+  cmd=$(agent_cmd "$s" "$rt" "$3") || return 2
+  labels=(--label "herdr.space=$SPACE" --label "herdr.tab=$tab" --label "role=$s" --label "runtime=$rt")
+  local dead="printf '%s\\n' '$s exited: run swarm restart $s'; exec bash -l"
+  "$HC" run --bg --no-parent --name "$s" "${labels[@]}" \
+    bash -lc "cd $(printf %q "$REPO") && env HC_TERMINAL_NAME=$s $cmd; $dead" >/dev/null
+  echo "$s: started ($rt, $3)"
+  if [ "$rt" = codex ] && [ "$3" = fresh ]; then
+    send_codex "$s" "/rename $s" "· $s ·" || return 1
+    send_codex "$s" "$(first_msg "$s")" "You are $s." || return 1
+  fi
+  if [ "$rt" = agy ] && [ "$3" = fresh ]; then
+    for _ in $(seq 60); do
+      if record "$s" | jq -e '.status.app == "antigravity" and .status.state == "idle"' >/dev/null 2>&1 || screen "$s" | grep -qE 'Antigravity CLI|> '; then break; fi
+      sleep "$POLL"
+    done
+    "$HC" send "$s" "$(first_msg "$s")" >/dev/null
+    for _ in $(seq 15); do sleep "$POLL"; screen "$s" | grep -qF "You are $s." && return 0; done
+    echo "swarm: $s: first message not seen on screen" >&2; return 1
+  fi
+}
+
+kill_seat() { # seat: stop and prove it is gone
+  "$HC" keep "$1" --off >/dev/null 2>&1 || true
+  "$HC" kill "$1" >/dev/null 2>&1 || true
+  "$HC" rm "$1" >/dev/null 2>&1 || true
+  if exists "$1"; then echo "swarm: $1 FAILED to stop"; return 1; fi
+  echo "$1: stopped"
+}
+
+stop() { # seat force
+  exists "$1" || { echo "$1: not running"; return 0; }
+  if is_agent "$1" && is_working "$1" && [ "${2:-}" != --force ]; then
+    echo "swarm: $1 is mid-turn; wait for it, or add --force"; return 3
+  fi
+  kill_seat "$1"
+}
+
+declare -A NONCE
+ask_save() { # seat
+  local extra=""
+  [ "$1" != "$LEAD" ] || extra=" Update STATE.md."
+  NONCE[$1]="$$-$1-$RANDOM"
+  rm -f "$RUN/$1.ok"
+  "$HC" send "$1" "[from swarm] swarm down: save your open work and craft notes.$extra Then confirm with: echo ${NONCE[$1]} > $RUN/$1.ok and stop. This is not a go for anything else." >/dev/null 2>&1 \
+    || echo "swarm: $1: could not deliver the save request"
+}
+confirmed() { [ "$(cat "$RUN/$1.ok" 2>/dev/null)" = "${NONCE[$1]}" ] && ! is_working "$1"; }
+wait_saved() { # seats...  -> prints nothing; returns when all confirmed or time is up
+  local end=$((SECONDS + TIMEOUT)) s left
+  while :; do
+    left=0
+    for s in "$@"; do confirmed "$s" || left=1; done
+    [ "$left" = 1 ] && [ "$SECONDS" -lt "$end" ] || return 0
+    sleep "$POLL"
+  done
+}
+
+down() { # force
+  local force=${1:-} s rc=0 others=() lead_on=0
+  mkdir -p "$RUN"
+  for s in $(seats); do
+    exists "$s" || continue
+    if ! is_agent "$s"; then kill_seat "$s" || rc=1; continue; fi   # bare shell: nothing to save, never type into it
+    if [ "$s" = "$LEAD" ]; then lead_on=1; else others+=("$s"); fi
+  done
+  for s in "${others[@]}"; do ask_save "$s"; done
+  [ ${#others[@]} -eq 0 ] || wait_saved "${others[@]}"
+  for s in "${others[@]}"; do
+    if confirmed "$s"; then kill_seat "$s" || rc=1; continue; fi
+    rc=1
+    if [ "$force" = --force ]; then echo "swarm: $s did NOT confirm; forced stop"; kill_seat "$s" || true
+    else echo "swarm: $s did not confirm or is busy; left running"; fi
+  done
+  if [ "$lead_on" = 1 ]; then
+    if [ "$rc" != 0 ] && [ "$force" != --force ]; then echo "swarm: $LEAD left running until the seats above are dealt with"; return 1; fi
+    ask_save "$LEAD"; wait_saved "$LEAD"
+    if confirmed "$LEAD"; then kill_seat "$LEAD" || rc=1
+    else
+      rc=1
+      if [ "$force" = --force ]; then echo "swarm: $LEAD did NOT confirm; forced stop"; kill_seat "$LEAD" || true
+      else echo "swarm: $LEAD did not confirm; left running"; fi
+    fi
+  fi
+  return $rc
+}
+
+case "${1:-}" in
+  up)
+    [ "$#" -eq 1 ] || { echo "usage: swarm up; use swarm restart <seat> [rt]"; exit 2; }
+    rc=0
+    for s in $(seats); do
+      [ "$(field "$s" 4)" = on ] || { echo "$s: off in roster, skipped"; continue; }
+      if is_agent "$s"; then echo "$s: already running"; continue; fi
+      if exists "$s"; then kill_seat "$s" || { rc=1; continue; }; fi
+      start "$s" "" fresh || { echo "swarm: $s: start failed"; rc=1; }
+    done
+    exit $rc ;;
+  down)
+    case "${2:-}" in ""|--force) ;; *) echo "usage: swarm down [--force]"; exit 2 ;; esac
+    down "${2:-}" ;;
+  stop)
+    [ -n "${2:-}" ] || { echo "usage: swarm stop <seat> [--force]"; exit 2; }
+    case "${3:-}" in ""|--force) ;; *) echo "swarm: invalid argument $3"; exit 2 ;; esac
+    known "$2"; not_self "$2"; stop "$2" "${3:-}" ;;
+  restart|resume)
+    [ -n "${2:-}" ] || { echo "usage: swarm $1 <seat> [claude|codex|agy] [--force]"; exit 2; }
+    action=$1; seat=$2; known "$seat"; not_self "$seat"
+    rt=""; force=""; shift 2
+    for arg in "$@"; do
+      case "$arg" in claude|codex|agy) [ -z "$rt" ] || { echo "swarm: duplicate runtime"; exit 2; }; rt=$arg ;; --force) force=--force ;; *) echo "swarm: invalid argument $arg"; exit 2 ;; esac
+    done
+    mode=fresh; [ "$action" = restart ] || mode=resume
+    agent_cmd "$seat" "${rt:-$(field "$seat" 2)}" "$mode" >/dev/null || exit 2
+    [ -n "${SPACE:-}" ] || { echo "swarm: missing $CONF; not stopping anything"; exit 1; }
+    stop "$seat" "$force" || exit $?
+    start "$seat" "$rt" "$mode" ;;
+  status)
+    printf '%-13s %-7s %-6s %s\n' SEAT RUNTIME ROSTER NOW
+    for s in $(seats); do
+      rt=$(field "$s" 2); now=down
+      if exists "$s"; then
+        rt=$(record "$s" | jq -r --arg d "$rt" '.labels.runtime // $d')
+        if is_agent "$s"; then now=$(record "$s" | jq -r '.status.state // "live"'); else now=shell; fi
+      fi
+      printf '%-13s %-7s %-6s %s\n' "$s" "$rt" "$(field "$s" 4)" "$now"
+    done ;;
+  check)
+    rc=0
+    for s in $(seats); do
+      rt=$(field "$s" 2)
+      command -v "$rt" >/dev/null 2>&1 && echo "ok   $s: $rt on PATH" || { echo "FAIL $s: $rt not on PATH"; rc=1; }
+      [ -f "$REPO/$(field "$s" 5)" ] && echo "ok   $s: role card" || { echo "FAIL $s: no role card $(field "$s" 5)"; rc=1; }
+      case "$(field "$s" 4)" in on|off) ;; *) echo "FAIL $s: 'on' column"; rc=1 ;; esac
+      [ -n "$(tab_id "$(field "$s" 3)")" ] || { echo "FAIL $s: no tab id for $(field "$s" 3)"; rc=1; }
+    done
+    command -v jq >/dev/null && command -v "$HC" >/dev/null || { echo "FAIL jq or hc missing"; rc=1; }
+    [ -d "$REPO/.git" ] && echo "ok   repo $REPO" || { echo "FAIL repo $REPO"; rc=1; }
+    [ -n "${SPACE:-}" ] && echo "ok   SPACE set" || { echo "FAIL SPACE missing in $CONF"; rc=1; }
+    exit $rc ;;
+  *) sed -n '2,9p' "$0"; exit 2 ;;
+esac

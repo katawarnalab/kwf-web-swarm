@@ -1,0 +1,11 @@
+# kwf-web-swarm roster. Diaz owns this file: change a runtime here, then `swarm restart <seat>`.
+# seat        runtime  tab        on   role-card
+k1-orc        claude   lead       on   roles/producer.md
+k2-cd         claude   lead       on   roles/creative-director.md
+k3-strat      claude   editorial  on   roles/strategist.md
+k4-editorial  claude   editorial  on   roles/editorial-lead.md
+k5-art        claude   creative   off  roles/art-director.md
+k6-copy       codex    creative   off  roles/copywriter.md
+k7-builder    claude   technical  off  roles/builder.md
+k8-builder    codex    technical  off  roles/builder.md
+k9-qa         codex    technical  off  roles/auditor.md

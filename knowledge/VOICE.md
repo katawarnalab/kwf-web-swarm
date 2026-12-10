@@ -7,6 +7,16 @@ docs/copy/ (capabilities, homepage-words, hero-supers, options-archive, about-us
 and src/copy.js, 10 to 12 Nov 2026. Where a pair or a rule is inferred rather than stated, it says so.
 Read this before writing a line. Read docs/copy/options-archive.md before writing something new.
 
+## 0. Diaz's own summary (2026-12-10)
+
+"Quiet clever, show don't tell, assert control because I know what works and what doesn't." Checked against his picks (sections 3–4), the credentials deck (section 7) and the East Java scouting deck. It holds, read this way:
+
+- **Quiet clever.** The cleverness is in which fact gets picked (the 3 am load-in, the canal that looked like Copenhagen) and in at most one understated turn per piece. Body sentences stay plain. Liked: "A lab chart will only tell you so much about how a phone renders a face." Rejected as "smartass": a setup, a knockdown and a technical aside on the same idea (DXOMARK voice B; `BRAND.md`).
+- **Show don't tell.** A picture, a number or a deliverable in place of a claim: "skeleton crew" over "five to sixty"; "two weeks from greenlit to delivery" over "speed"; cut "one producer" and "same-day edits".
+- **Assert control.** It sounds like an operator who has done this before: an instruction, a number, the consequence. From the scouting deck, in substance: pad unit moves into the caldera by 30–45 minutes; if a whiteout comes, the crew waits it out in the jeeps; guides often fake the blue fire. Control is telling the producer what to do. It is not hardening policy ("strongly discourage" does not become "refuse"), using absolutes, or telling the reader what they've got wrong.
+
+Verdict on record: DXOMARK, the taste-merged draft beats voice B; it "reads clear" (Diaz, 2026-12-10).
+
 ## 1. The standard
 
 Write to the level of the best agency desks: the standard is craft, not polish.

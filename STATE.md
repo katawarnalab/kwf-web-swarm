@@ -10,6 +10,9 @@ As of 2026-12-10 WIB, checkpoint by `k1-orc` at `swarm down`. The Producer owns 
 - Website repo `~/katawarna-web-dev`: `main` clean at `9c73e16` on 2026-12-10. Ports listening at k1-orc start-up: dev 5000, prototype 4000, review 4100, Hugo preview 4200.
 - All old seats and terminals closed 2026-12-10. Old lead helper report saved to `~/recce/notes/k1-lead-lanes-report.md`.
 
+- Launch-four rewrites (UAE GEEP, DXOMARK, Permits, Hon Chuan): Diaz had Neon (agy) and Codex rewrite them; 8 untracked `*-taste-{neon,codex}.md` drafts in website `docs/insights/drafts/`. k2-cd briefed k4-editorial to merge them on Neon's structure (`briefs/2026-12-10-launch-four-rewrite-merge.md`, `9c20ee4`); creative direction only, no publish or website commit go. No CD hold. Neon's `knowledge/EDITORIAL-ROADMAP.md` edit still uncommitted.
+- Runtime trials 2026-12-10: k4-editorial restarted on codex, k2-cd on claude, by runtime override; `roster` not changed.
+
 ## Waiting on Diaz
 - Launch media (D14): homepage Play showreel source (R2 or YouTube) undecided; R2 bucket + `media.katawarnafilm.com` not yet requested from greybeard; point `REEL_MEDIA` (dom.js) and the no-JS link in `home.html` at R2 (website go needed); phone-on-4G test of the prototype passed 18 Nov (website HEAD-DEV); re-check once the loop is served from R2.
 - Commissioning: the first real editorial assignment.

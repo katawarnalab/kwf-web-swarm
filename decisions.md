@@ -16,3 +16,5 @@ Dates are planning period 2026-12-06–07 WIB unless otherwise indicated. This r
 | D11 | Workflow document consolidated; approval handoff and restart tested through real work | Handoff candidate; not yet tested |
 | D12 | Commits and pushes in this repo limited to state, decisions, briefs, reports and knowledge need no go (Diaz, `go: c-031`, 2026-12-10) | Agreed |
 | D13 | Producer handles legal questions for now; no legal seat (Diaz, 2026-12-10) | Agreed |
+| D14 | Launch media: hero loop and the homepage Play showreel both self-hosted on Cloudflare R2 (`media.katawarnafilm.com`); portfolio films stay on YouTube. Creative/product decision only: R2 bucket, DNS and deploy still need lab work and a go (Diaz, 2026-12-10) | Agreed |
+| D15 | Vimeo stays out: on Biznet (AS17451) plain DNS to 1.1.1.1 and 8.8.8.8 is intercepted and vimeo.com resolves to the Biznet SafeSurf block page; only encrypted DNS reaches it (k1-orc test, 2026-12-10) | Evidence |

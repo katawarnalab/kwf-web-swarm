@@ -25,7 +25,7 @@ The four `-taste-merged.md` review copies use the approved originals as the fact
 
 ## Permits
 
-- [ ] Do project records support the claim about the cause of almost every delayed foreign shoot? The merge omits the frequency claim.
+- [ ] Do project records support the claim about the cause of almost every delayed foreign shoot? The merge omits the frequency claim. *(Note, 2026-12-10: `docs/insights/raw/factsheet-session-1.md` line 124 — “There’s always a missing document”, from `session-1-brian-2026-11-07.md` line 245 — supports the “complete file rarely arrives complete” point and partly supports the delay-cause claim, though “almost every delayed shoot” still lacks frequency data.)*
 - [ ] Is there a named customs or embassy source for matching serial numbers across the paperwork? The approved draft requires the same kit to be described in both files.
 - [ ] Is there evidence for the Jakarta or Bali rental comparison or including tracking gear? The approved wording is limited to heavier lighting and grip.
 - [ ] Is there mission guidance for additional requirements on sensitive subjects? The approved draft allows for further project and location documents.

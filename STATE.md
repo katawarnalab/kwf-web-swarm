@@ -11,7 +11,7 @@ As of 2026-12-10 WIB, checkpoint by `k1-orc` at `swarm down`. The Producer owns 
 - All old seats and terminals closed 2026-12-10. Old lead helper report saved to `~/recce/notes/k1-lead-lanes-report.md`.
 
 - Launch-four rewrites (UAE GEEP, DXOMARK, Permits, Hon Chuan): Diaz had Neon (agy) and Codex rewrite them; 8 untracked `*-taste-{neon,codex}.md` drafts in website `docs/insights/drafts/`. k2-cd briefed k4-editorial to merge them on Neon's structure (`briefs/2026-12-10-launch-four-rewrite-merge.md`, `9c20ee4`); creative direction only, no publish or website commit go. No CD hold. Neon's `knowledge/EDITORIAL-ROADMAP.md` edit still uncommitted.
-  - k4-editorial (codex) delivered 4 `*-taste-merged.md` review copies (untracked, website `docs/insights/drafts/`; on review app :4100, all 200; draft flags match originals). Unconfirmed Neon claims left out, listed for Diaz/Brian in `reports/2026-12-10-launch-four-claims-checklist.md`. k4's report and `knowledge/EDITORIAL.md`, `EVIDENCE-INDEX.md` edits uncommitted (k4's to commit).
+  - k4-editorial (codex) delivered 4 `*-taste-merged.md` review copies (untracked, website `docs/insights/drafts/`; on review app :4100, all 200; draft flags match originals). Unconfirmed Neon claims left out, listed for Diaz/Brian in `reports/2026-12-10-launch-four-claims-checklist.md`. k4 committed its report and knowledge edits (`a830fac`); k2-cd follow-up fixes applied to merged Permits and DXOMARK.
 - Runtime trials 2026-12-10: k4-editorial restarted on codex, k2-cd on claude, by runtime override; `roster` not changed.
 
 ## Waiting on Diaz

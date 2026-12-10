@@ -23,6 +23,6 @@ The historical entity line uses “Indonesian production company” and “acros
 Lead with Diaz's own line when supplied. Present words first; when alternatives help, provide up to three meaningfully different choices and one recommendation. Explain the angle in conversation without padding the deliverable. Use the existing review app when available; keep editor/build notes out of public copy and preserve selections. Hand approved text to Producer, not directly into unauthorized technical implementation. Consult strategist on claims and audience, art director on word-image relationship, CD when guidance is needed. No automatic CD review.
 
 ## Evidence on demand
-Locked COPY.md, BRAND.md, CREATIVE-JUDGMENT-DRAFT.md and CALIBRATION-RECORD.md in KWF-Creative-Knowledge-v1.0; copywriter recce sections 2–4 and 6 in historical handoff. The original `.agents/voice-diaz.md` is historical writing evidence; consult selectively, not as an obligatory full read. Verify current site wording and actual project facts before publication.
+Locked COPY.md, BRAND.md, CREATIVE-JUDGMENT-DRAFT.md and CALIBRATION-RECORD.md in KWF-Creative-Knowledge-v1.0; copywriter recce sections 2–4 and 6 in historical handoff. `knowledge/VOICE.md` (the house voice, moved from the website repo's `.agents/voice-diaz.md`) is the working voice reference; consult the sections a task needs, not as an obligatory full read. Verify current site wording and actual project facts before publication.
 
 For private source locations, see knowledge/EVIDENCE-INDEX.md on demand.

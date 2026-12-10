@@ -46,7 +46,7 @@ All files are in `katawarna-web-dev/docs/insights/drafts/`.
 ## Make it stick (craft memory)
 
 Diaz needs this judgment to survive restarts and runtime changes. Record it in `knowledge/EDITORIAL.md` (your file):
-- **Voice anchors**, read when drafting (not at startup): the four approved originals; `katawarna-web-dev/.agents/voice-diaz.md`; the East Java location deck ("the location deck holds a lot of my voice", Diaz, 2026-11-14). The deck is not on `kwf-web-dev`; only `docs/insights/raw/images/272-east-java-recce/_SHOT-LIST.txt` is. Ask Diaz for its location and record it in `knowledge/EVIDENCE-INDEX.md`. Never publish or quote it.
+- **Voice anchors**, read when drafting (not at startup): the four approved originals; `knowledge/VOICE.md` (moved from `katawarna-web-dev/.agents/voice-diaz.md`, 2026-12-10); the East Java location deck ("the location deck holds a lot of my voice", Diaz, 2026-11-14). The deck is not on `kwf-web-dev`; only `docs/insights/raw/images/272-east-java-recce/_SHOT-LIST.txt` is. Ask Diaz for its location and record it in `knowledge/EVIDENCE-INDEX.md`. Never publish or quote it.
 - **The rule and the example:** the Neon/Codex comparison as a before/after: Neon's structure approved, its invented claims rejected, Codex's restraint kept without its blog shape.
 
 ## Deliver

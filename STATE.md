@@ -6,12 +6,15 @@ As of 2026-12-10 WIB, checkpoint by `k1-orc` at `swarm down`. The Producer owns 
 - Repo and launcher built (`c-031`) and pushed. First start 2026-12-10 (`c-032`): k1-orc, k2-cd, k3-strat, k4-editorial. Commissioning tests not yet run.
 - First session ended with `swarm down` on 2026-12-10. A second `swarm down` followed on 2026-12-10: k1-orc did start-up only; the repo showed no new reports, briefs, decisions or knowledge changes.
 - Third `swarm down` on 2026-12-10: k1-orc did start-up only, no assignment given. No new reports, briefs, decisions or knowledge changes; website repo still clean at `9c73e16`.
+- Fourth `swarm down` on 2026-12-10: k1-orc did start-up only, no assignment given. Still no new reports, briefs, decisions or knowledge changes; website repo still clean at `9c73e16`.
 - Website repo `~/katawarna-web-dev`: `main` clean at `9c73e16` on 2026-12-10. Ports listening at k1-orc start-up: dev 5000, prototype 4000, review 4100, Hugo preview 4200.
 - All old seats and terminals closed 2026-12-10. Old lead helper report saved to `~/recce/notes/k1-lead-lanes-report.md`.
 
 ## Waiting on Diaz
 - Commissioning: the first real editorial assignment.
 - Seat runtimes in `roster`: an edit is in the working tree, uncommitted (k2-cd and k5-art `codex`, k4-editorial and k7-builder `agy`, k9-qa `claude`). Diaz owns the file; committing it takes a go.
+
+- `GOVERNANCE.md` has two sections numbered `## 6` (Continuity and activation; Starting up). Renumbering needs a go.
 
 ## CD holds
 None.

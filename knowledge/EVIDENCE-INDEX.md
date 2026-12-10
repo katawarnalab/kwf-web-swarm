@@ -16,3 +16,5 @@ Locked taste concerns mood, feel and judgment, not impersonation or a universal 
 - `/home/kwf-admin/kwf-evidence/` (mode 700): the five files from the handoff's `private-evidence/`, checksums verified.
 - `/home/kwf-admin/recce/raw-2026-12-06/article-writer-control-evidence.tar.gz` and `agent-history.tgz`: present. Contents not re-opened.
 - `/home/kwf-admin/recce/notes/`: the old seats' recovery notes.
+
+- East Java location deck: private voice reference identified by Diaz on 2026-11-14. The deck location is pending confirmation from Diaz. Keep the access reference restricted and keep all deck content out of Git and public copy.

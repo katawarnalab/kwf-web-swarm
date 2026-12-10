@@ -20,6 +20,14 @@ GEEP grew into a stronger account when the overnight build, parallel departments
 ## New taste calibration
 “Before the Sun Reaches Bromo” felt right: a real moment, followed by observable atmosphere and a lighting implication. “The Cinematography of a Volcano” and “When Nature Becomes the Cinematographer” had acceptable bodies but cheesy titles. “Bromo: Beyond the Viewfinder” sounded like a travel brochure. Diaz's suggestion “Jakarta, the good, the bad and the ugly” demonstrates room for candid observation, cultural literacy and humor. These examples inform judgment, not publication approval or a required format.
 
+## Voice anchors for drafting
+
+When drafting, read the relevant approved launch original in `katawarna-web-dev/docs/insights/drafts/`: `case-study-uae-geep`, `case-study-dxomark`, `permit-sponsor-guide` and `factory-filming-visiting-crew-indonesia`, each with the `.codex-agent-article-writer.md` suffix. Consult `katawarna-web-dev/.agents/voice-diaz.md` and Diaz’s private East Java location deck when the subject calls for them. Diaz singled out the deck as a voice reference on 2026-11-14. See the evidence index for access. Keep the deck private and use it for judgment only.
+
+Diaz’s 2026-12-10 Neon/Codex comparison favored Neon’s article pacing and Codex’s factual restraint. Start with a scene or a producer’s decision, establish the production problem, and give each section one job. Keep question headings that pull a useful answer out of the article. Use a list where readers need to scan requirements or deliverables. Let the ending return to the production decision or show its consequences. Prefer sentence-case titles and noun phrases where they fit.
+
+In the UAE case study, the wedding clearing at Raffles and the 9 am plenary establish the constraint before the delivery list makes it concrete. Keep the motion-graphics paragraph chosen in c14. The approved source gives 9 pm as the delivery deadline. Claims that the files were handed over on schedule or that the graphics were finished before the panels were powered require independent confirmation. For DXOMARK, open with what a lab chart can tell you about a face, then use the beach-to-canal decision inside the location section. Attribute the Copenhagen association to the client. A clear production decision gives the scene its force.
+
 ## SEO/GEO without flattening the story
 For practical guides and search-driven questions, name the entity and make a useful answer easy to find early. A narrative may lead with a scene, decision or observation; an answer block can carry the extractable answer without repeating it in the next paragraph. Give each section a job. Make quoted or extracted sentences intelligible independently, including visa and regulation names (permit c72). Prefer substantive headings to a duplicate FAQ when the body already answers the questions. Structure should support a reader, not visibly perform optimization.
 

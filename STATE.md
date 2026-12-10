@@ -11,7 +11,7 @@ As of 2026-12-10 WIB, checkpoint by `k1-orc` at `swarm down`. The Producer owns 
 - All old seats and terminals closed 2026-12-10. Old lead helper report saved to `~/recce/notes/k1-lead-lanes-report.md`.
 
 ## Waiting on Diaz
-- Launch media (D14): R2 bucket + `media.katawarnafilm.com` not yet requested from greybeard; point `REEL_MEDIA` (dom.js) and the no-JS link in `home.html` at R2 (website go needed); Telkomsel 4G test not run.
+- Launch media (D14): homepage Play showreel source (R2 or YouTube) undecided; R2 bucket + `media.katawarnafilm.com` not yet requested from greybeard; point `REEL_MEDIA` (dom.js) and the no-JS link in `home.html` at R2 (website go needed); Telkomsel 4G test not run.
 - Commissioning: the first real editorial assignment.
 - Seat runtimes in `roster`: an edit is in the working tree, uncommitted (k2-cd and k5-art `codex`, k4-editorial and k7-builder `agy`, k9-qa `claude`). Diaz owns the file; committing it takes a go.
 

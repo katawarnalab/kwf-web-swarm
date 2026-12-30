@@ -4,7 +4,7 @@ As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). T
 
 ## Now
 - **Launch four = originals (D16, 2026-12-30).** Launch versions are the pre-taste-merge `docs/insights/drafts/*.codex-agent-article-writer.md`. The 3 Insights pages already in the Hugo build (`site/content/insights/`: DXOMARK, UAE GEEP, permit guide) differ from those originals by 20-34 body lines each (not yet read line by line); Hon Chuan / factory filming is not in the Hugo build yet.
-- **Project thumbnails (D17, 2026-12-30).** Diaz is grabbing clean stills to replace the 12 YouTube thumbnails in `public/media/work/` (the 3 Drive frames gtc, kerry, molycop are already frames). Swap needs a go and a builder.
+- **Selected work (D17, 2026-12-30).** Diaz approved k5-art's proposal (`reports/2026-12-30-selected-work-shortlist.md`): a six-card homepage gallery (JAL, Gajah Tunggal, Honda City, UAE GEEP, Ruth Garcia, Natur-E), no pills, View all work leading to an expanded /work/. Diaz is pulling 5 clean stills; GEEP reuses its stage photo. Build is kw-001.
 - **Hero loop:** Diaz is cutting a cleaner background loop himself (2026-12-30).
 - **AI-on-set A/B test** (`briefs/2026-12-12-ai-on-set-voice-test/`, k2-cd, Diaz-approved 2026-12-12): not run; needs Diaz's go for two fresh agy writer sessions.
 - Prototype :4000 up (vite preview, pid 1111 since 2026-12-22, build 2026-11-19); hero supers live = 1, 3, 5 (`src/copy.js`).
@@ -22,7 +22,7 @@ As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). T
 
 ## Waiting on Diaz
 - Launch four: answer the claims logs where they touch the originals (with Brian); tell k4 where the private East Java deck is. (Version choice settled by D16; the GEEP nits lapse with it.)
-- Project thumbnails: clean stills for the 12 YouTube-sourced projects (D17).
+- Selected work: 5 clean 16:9 stills (JAL, Gajah Tunggal, Honda City, Ruth Garcia, Natur-E); go for kw-001.
 - AI-on-set A/B test: go for the two writer sessions.
 - Launch media (D14): homepage Play showreel source (R2 or YouTube) undecided; R2 bucket + `media.katawarnafilm.com` not yet requested from greybeard; point `REEL_MEDIA` (dom.js) and the no-JS link in `home.html` at R2 (website go needed); phone-on-4G test of the prototype passed 18 Nov (website HEAD-DEV); re-check once the loop is served from R2.
 - Commissioning: the first real editorial assignment.
@@ -34,7 +34,7 @@ As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). T
 None.
 
 ## Open gos
-None.
+- **kw-001** Selected work build (`briefs/2026-12-30-kw-001-selected-work-build.md`): six on the homepage, /work/ hub with 16 entries, launch site only (`site/`), root `src/` untouched. Builder k7-builder, verify k9-qa. Awaiting Diaz's go in the builder's pane; commit needs its own go.
 
 ## To reconcile at commissioning (Producer)
 - Review Board contents and unanswered picks; the 25 Nov go-live that did not happen; service/About photos, redirects, showreel hosting; old audit rechecks.

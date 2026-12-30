@@ -1,8 +1,14 @@
 # STATE
 
-As of 2026-12-10 WIB, checkpoint by `k1-orc` at `swarm down`. The Producer owns this file. Check the live repo and services before acting.
+As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). The Producer owns this file. Check the live repo and services before acting.
 
 ## Now
+- **Launch four = originals (D16, 2026-12-30).** Launch versions are the pre-taste-merge `docs/insights/drafts/*.codex-agent-article-writer.md`. The 3 Insights pages already in the Hugo build (`site/content/insights/`: DXOMARK, UAE GEEP, permit guide) differ from those originals by 20-34 body lines each (not yet read line by line); Hon Chuan / factory filming is not in the Hugo build yet.
+- **Project thumbnails (D17, 2026-12-30).** Diaz is grabbing clean stills to replace the 12 YouTube thumbnails in `public/media/work/` (the 3 Drive frames gtc, kerry, molycop are already frames). Swap needs a go and a builder.
+- **Hero loop:** Diaz is cutting a cleaner background loop himself (2026-12-30).
+- **AI-on-set A/B test** (`briefs/2026-12-12-ai-on-set-voice-test/`, k2-cd, Diaz-approved 2026-12-12): not run; needs Diaz's go for two fresh agy writer sessions.
+- Prototype :4000 up (vite preview, pid 1111 since 2026-12-22, build 2026-11-19); hero supers live = 1, 3, 5 (`src/copy.js`).
+- `knowledge/EDITORIAL-ROADMAP.md` has an uncommitted edit (+84 lines), presumably k4-editorial's; not reviewed by k1.
 - Repo and launcher built (`c-031`) and pushed. First start 2026-12-10 (`c-032`): k1-orc, k2-cd, k3-strat, k4-editorial. Commissioning tests not yet run.
 - First session ended with `swarm down` on 2026-12-10. A second `swarm down` followed on 2026-12-10: k1-orc did start-up only; the repo showed no new reports, briefs, decisions or knowledge changes.
 - Third `swarm down` on 2026-12-10: k1-orc did start-up only, no assignment given. No new reports, briefs, decisions or knowledge changes; website repo still clean at `9c73e16`.
@@ -15,7 +21,9 @@ As of 2026-12-10 WIB, checkpoint by `k1-orc` at `swarm down`. The Producer owns 
 - Runtime trials 2026-12-10: k4-editorial tried on codex, back on agy (Diaz go, now `t20`); k2-cd on claude by runtime override (`roster` says codex for k2).
 
 ## Waiting on Diaz
-- Launch four: read Hon Chuan and Permits voice-B vs originals; OK or drop k2's two GEEP nits; answer the claims logs (merged round and voice-B, with Brian); tell k4 where the private East Java deck is.
+- Launch four: answer the claims logs where they touch the originals (with Brian); tell k4 where the private East Java deck is. (Version choice settled by D16; the GEEP nits lapse with it.)
+- Project thumbnails: clean stills for the 12 YouTube-sourced projects (D17).
+- AI-on-set A/B test: go for the two writer sessions.
 - Launch media (D14): homepage Play showreel source (R2 or YouTube) undecided; R2 bucket + `media.katawarnafilm.com` not yet requested from greybeard; point `REEL_MEDIA` (dom.js) and the no-JS link in `home.html` at R2 (website go needed); phone-on-4G test of the prototype passed 18 Nov (website HEAD-DEV); re-check once the loop is served from R2.
 - Commissioning: the first real editorial assignment.
 - Seat runtimes in `roster`: an edit is in the working tree, uncommitted (k2-cd and k5-art `codex`, k4-editorial and k7-builder `agy`, k9-qa `claude`). Diaz owns the file; committing it takes a go.

@@ -18,3 +18,11 @@ From k1-orc, on Diaz's go, 2027-01-02. **Check and report only: no edits, no com
 **Limits:** this box has no graphics card, so speed on a normal computer cannot be proven here; say so. Run speed tests one at a time. Stop only browsers you started. Keep the shared `chrome-agents` tab that Diaz has open as it is.
 
 **Report:** `reports/2027-01-02-homepage-speed-qa.md`: PASS or FAIL first, then findings by severity, each with how to reproduce it. Commit only that report, by name. Then `hc send k1-orc "<verdict in two or three lines>"`. Same if you get stuck.
+
+## Recheck (added after the first verdict)
+k1-orc fixed findings 1 to 4; finding 5 stays as it is. Backup from before the fixes: website `ref/backups/hero-speed-20270102/round4/`. Recheck **only** this, same limits as above:
+1. Showreel: Play and Stop by mouse, touch, keyboard and Escape, both versions, desktop and 390. Focus goes to Stop on start; in the light version it returns to Play showreel on stop. Stop is a cross, top right.
+2. The fix lets clicks through the empty `#app`/`#page`. Does everything else still take clicks: menu, gallery, contact form, footer, contact bar? Does anything hidden now take clicks?
+3. Phone glows against the old version, both themes, top of page and further down.
+4. The 1280 pictures on the homepage and `/work/`; no page errors; fresh Hugo build passes.
+Add a "Recheck" section to the same report with PASS or FAIL first, commit only that file, and reply to k1-orc.

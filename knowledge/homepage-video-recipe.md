@@ -11,13 +11,15 @@ Worked out with Diaz on 2027-01-02. Website repo `/home/kwf-admin/katawarna-web-
 
 ## 2. Rules for the page
 A browser without graphics acceleration blends every layer again for every video frame. What made it stutter, and what fixed it:
-1. **No blur filters or separate glow layers over the video.** The glows are painted into the haze layer. This was the largest cost.
+1. **No blur filters or separate glow layers over the video.** The glows are painted into the haze layer. This was the largest cost. On phones the painted glows need wider, fainter edges (`--soft` in `style.css`); a blur filter there cut scrolling from about 57 to 45 frames per second.
 2. **Do not redraw the 3D headline while it stands still.** After its intro it becomes a picture that slides and grows by transform.
 3. **Do not animate clip-path on video layers.** One frame with `overflow: hidden` crops; the sheet inside keeps its size.
 4. **Let the page loop rest** when nothing moves; any input wakes it.
 5. **Glows sit behind the video panel,** never over the film.
 6. **Light version** (`site/home/src/lite.js`) for browsers that draw on the processor: normal scrolling, no glows, video scrolls away with the page. Force it with `?lite=1`, switch it off with `?lite=0`.
 7. **Small gallery pictures:** after changing a still run `node tools/home/make-thumbs.mjs` from the website repo root. New stills need this on the `/work/` page too. The files are not in git.
+8. **Clicks:** the empty `#app`/`#page` layer lies over the video panel, so it must let clicks through (`pointer-events`), or the showreel's Play and Stop are dead.
+9. **Showreel:** always a visible Stop (cross, top right); Escape stops it; keyboard focus goes to Stop on start.
 
 ## 3. Build and check
 - After any change in `site/home/src/`: `node_modules/.bin/vite build --config site/home/vite.config.js` from the website repo root. **Hugo does not run this step;** without it the preview on :4200 shows the old page.

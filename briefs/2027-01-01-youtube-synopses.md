@@ -36,3 +36,4 @@ Diaz: "people who watch this just need to know what video is this right? it does
 - Music videos and Sudirman Worship: song, artist, our part. That can be the whole text.
 - Still watch each film with sound, so the facts are right.
 - Samples now: Giti ID. Buzz, Honda SENSING, OctaFX, Kaleb J "It's Only Me". Mahen can wait. Then stop for Diaz.
+- **Names (Diaz):** write the client's full name when people may not know it ("Giti Tire", not "Giti"). A big brand can stand alone: Honda, Microsoft, OCBC, Telkomsel. If a lesser-known name still says nothing, add two or three words on what it is. Check every name against the company's own site.

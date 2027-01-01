@@ -1,0 +1,14 @@
+// Times scrolling on the homepage preview in a browser that draws on the processor, and checks the showreel and gallery.
+// Use: node homepage-speed-test.cjs <name> '<query>' <width> <height> [1 = no 3D at all]   e.g. full '?lite=0' 1920 960
+// Run one at a time: two at once spoil the numbers. Screenshots L_<name>_*.png land in the current folder.
+const {chromium}=require('/home/kwf-admin/katawarna-web-dev/tools/capture/node_modules/playwright');
+const [,,mode,q,w,h,no3d]=process.argv;
+(async()=>{const b=await chromium.launch({channel:'chromium',headless:true,args:no3d?['--disable-gpu','--disable-software-rasterizer','--disable-3d-apis']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const errs=[];
+try{const p=await b.newPage({viewport:{width:+w,height:+h}});p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&!/WebGL/.test(m.text())&&errs.push(m.text().slice(0,160)));
+await p.goto('http://10.0.1.110:4200/'+q);await p.waitForFunction(()=>{const v=document.querySelector('.hero-reel-video');return v&&v.currentTime>.3},null,{timeout:15000});await p.waitForTimeout(3500);
+const out=[];for(let pass=0;pass<2;pass++)out.push(await p.evaluate(async()=>{const o=[];for(const [a,z] of [[0,300],[300,900],[900,2100],[2100,4200]]){scrollTo(0,a);await new Promise(r=>setTimeout(r,350));const f=[];let l=0;const t0=performance.now();await new Promise(r=>{const k=t=>{if(l)f.push(t-l);l=t;const q=(performance.now()-t0)/1500;if(q>=1)return r();scrollTo(0,a+(z-a)*q);requestAnimationFrame(k)};requestAnimationFrame(k)});o.push((1000*f.length/f.reduce((x,y)=>x+y,0)).toFixed(0)+'fps/'+Math.round(Math.max(...f))+'ms')}return o.join('  ')}));
+console.log(mode.padEnd(10),'lite='+await p.evaluate(()=>document.body.classList.contains('lite')),'flat='+await p.evaluate(()=>document.body.classList.contains('hero-flat')),'| first:',out[0],'| second:',out[1]);
+await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(1200);await p.screenshot({path:`L_${mode}_0.png`});await p.evaluate(()=>scrollTo(0,350));await p.waitForTimeout(1200);await p.screenshot({path:`L_${mode}_350.png`});
+await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(600);await p.click('.play-reel');await p.waitForTimeout(2500);console.log('  showreel:',await p.evaluate(()=>{const v=document.querySelector('.hero-reel-video');return [v.currentSrc.split('/').pop(),!v.paused,'y='+Math.round(scrollY)].join(' ')}));await p.screenshot({path:`L_${mode}_reel.png`});
+console.log('  tiles',await p.evaluate(async()=>{document.querySelectorAll('.gal-tile img').forEach(i=>i.loading='eager');await new Promise(r=>setTimeout(r,800));return [...document.querySelectorAll('.gal-tile img')].map(i=>i.naturalWidth+(i.complete?'':'!')).join(',')}));
+}catch(e){console.log(mode,'ERR',e.message.slice(0,250))}finally{console.log('  errors',errs.length,errs.slice(0,2));await b.close()}})();

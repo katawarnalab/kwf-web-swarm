@@ -37,3 +37,6 @@ Diaz: "people who watch this just need to know what video is this right? it does
 - Still watch each film with sound, so the facts are right.
 - Samples now: Giti ID. Buzz, Honda SENSING, OctaFX, Kaleb J "It's Only Me". Mahen can wait. Then stop for Diaz.
 - **Names (Diaz):** write the client's full name when people may not know it ("Giti Tire", not "Giti"). A big brand can stand alone: Honda, Microsoft, OCBC, Telkomsel. If a lesser-known name still says nothing, add two or three words on what it is. Check every name against the company's own site.
+- **Diaz's rewrite, learn from it:** my "Giti | Jakarta to Bali in a Volkswagen ID. Buzz" became his "Giti Tires X Volkswagen ID.buzz Jakarta to Bali". The strongest names go first, as a collaboration where there are two; then the journey or the idea. Nothing important buried at the end. He writes "Giti Tires".
+- **Open with the work:** "We shot this film for ..." (his words), not "We made this". Only where we did shoot it; otherwise name our real part.
+- ID. Buzz facts to verify before use: Giti Tire's September 2026 release claims 99,800 km, 92 countries and the longest continuous global tour in an electric vehicle; the film itself says country 48 of 75.

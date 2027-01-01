@@ -43,3 +43,23 @@ My filename search found none for AION, INSPRINT or a Proving Ground mark. Look 
 ## Hand back
 
 One labelled sheet of all of them on the image board (http://10.0.1.110:4100/board, author k5-art), then `hc send k1-orc "<sheet URL, where each logo came from, anything missing>"`. Same if you get stuck.
+
+## Round 2 (Diaz, 2027-01-01): replaces "small and in a corner" above
+
+Diaz on round 1: "placement not good enough. its tooo much like station logo"; also "Proving groudn and GTC are wrong", and "use google and look for the clean logo". All eight are redone. My small-corner instruction was the mistake.
+
+**Direction: the logo is part of the composition, like a title on a film poster, not a bug in the corner.**
+- References among Diaz's own: Natur-E (big, in the empty space beside the face), Brio World (centred, large), Honda Sensing (large), Dreams Cafe, Drive Your Dream, Jiwaraga (huge across the sky, people in front), IGHD. Do not follow AION ES, Karihome or Telkomsel.
+- Start from each frame's empty space and the subject's direction; size the logo so it balances the subject, roughly a quarter to a half of the frame width as a starting point, judged by eye. You may re-crop or shift the frame to make room; the shot itself stays.
+- Still: real logos, no boxes, glows or slogans, faces and cars readable, bottom right clear of anything small that matters (film length).
+- Depth (logo behind the car or person) is welcome only where the cut-out edge is perfect.
+
+Starting ideas, yours to beat: Gajah Tunggal, large in the open sky above the three cars. Proving Ground, large on the dark wet track under the car. AION Manifesto, large in the sky or across the dark road. AION Y Plus, in the space right of the car. INSPRINT, large beside or behind the technician. Cinklin, on the sheet. Honda, in a calm area between or beside the two people. Giti, large in the sunset sky, Giti leading and Volkswagen second, as one lock-up.
+
+**Logo files**
+- Volkswagen white: `/tmp/claude-1000/s/988776921059/scratchpad/weblogo/vw-white.svg` (Simple Icons). Compare its shape with the official 2019 mark first.
+- INSPRINT: `/tmp/claude-1000/s/988776921059/scratchpad/weblogo/insprint.png` (official site). Cyan on the film's end card for both lines.
+- Proving Ground has its own mark, in white on the track at 3:46 to 3:49 of the film: the elephant, GAJAH TUNGGAL, PROVING GROUND. Use that, not the corporate logo. Look for the flat artwork in the Gajah Tunggal project folders on Orion. Do not rebuild it from the shot; if there is no file, use the corporate logo and tell me.
+- Gajah Tunggal: official site and client files are blue and grey only; I found no official white file on the web. Make the main version in the official colours. If that cannot be made readable, add a white alternative from the same file, labelled "white made by us", so Diaz can choose.
+
+Save as `<Film> - LOGO v2.jpg` in the same folder; leave round 1 there. One sheet of all eight on the board, then report to k1-orc.

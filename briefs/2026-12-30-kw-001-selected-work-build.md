@@ -17,13 +17,13 @@ Website repo `~/katawarna-web-dev`, the launch site only:
 3. **Remove the category filter pills** (`GALLERY_FILTERS`, `pillsHTML` and their handlers) from the homepage, along with any related dead CSS.
 4. **"View all work" link** below the grid, pointing to `/work/`. Keep the YouTube channel link, either there or on `/work/` as a secondary route.
 5. **GEEP card** links to `/work/uae-geep-jakarta/` and doesn't open a player. Use the existing stage photo (`site/content/work/uae-geep-jakarta/i33.webp`), cropped or positioned to 16:9 with the speaker and flags in view.
-6. **/work/ hub:** list all 15 gallery projects plus the 2 existing case studies (DXOMARK, UAE GEEP), one entry per project. That's 16 entries, because GEEP is both a case study and one of the homepage six. Projects without a case-study page keep their current playback (YouTube; Molycop and Kerry still play from Drive). Choose the cleanest data model (Hugo data file or content entries) and say which you chose and why.
+6. **/work/ hub:** list all 15 gallery projects plus the 2 existing case studies (DXOMARK, UAE GEEP), one entry per project. That's 17 entries (corrected 2027-01-01 by k1-orc; the brief first said 16, wrongly counting GEEP among the 15 gallery films). Projects without a case-study page keep their current playback (YouTube; Molycop and Kerry still play from Drive). Choose the cleanest data model (Hugo data file or content entries) and say which you chose and why.
 7. **Stills.** Diaz is supplying five clean 16:9 stills (JAL, Gajah Tunggal, Honda City, Ruth Garcia, Natur-E). Until they arrive, keep the current thumbnails and put the swap in one obvious place (a filename per slug), so it's a file drop. Don't pull frames yourself.
 
 ## Acceptance (k9-qa checks)
 
 - Hugo preview :4200: the homepage shows exactly the six, in order; no pills; "View all work" goes to `/work/`; the GEEP card goes to its Work page; the other five play as before.
-- `/work/` lists 16 entries, with no duplicate project, and both case-study pages still render.
+- `/work/` lists 17 entries (15 films + 2 case studies), with no duplicate project, and both case-study pages still render.
 - No JavaScript console errors; the layout works at 375px and on desktop; no-JS fallback still lists the work.
 - Root `src/` and the :4000 prototype are unchanged (`git diff --stat src/` is empty).
 - `site/data/home.json` was regenerated, and the bundle and Hugo build run clean.

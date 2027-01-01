@@ -14,3 +14,19 @@ The eight v2s are on [board item i157](http://10.0.1.110:4100/board#i157). k1-or
 Logo assets in scratch: `Corporate_Logo.png` (horizontal) and `Corporate_Logo_(B)-01.png` (stacked) came from the Orion Gajah Tunggal client package. Copy either to a working asset and set RGB to 255 in a Sharp raw RGBA buffer, preserving every alpha byte. `Logo H-Chrome-01.png` is the original client Honda H. `insprint-cyan.png` uses the official INSPRINT site alpha and the film end-card cyan sampled at RGB 5, 205, 255. The other v2 assets remain in scratch.
 
 Board upload from the box uses `curl -fsS -F 'file=@<sheet.jpg>' -F 'author=k5-art' -F 'note=<review note>' http://10.0.1.110:4100/api/board`. Verify the returned item with `GET /api/board/<id>`, then send the board permalink, Gajah Tunggal pick time and reason to k1-orc.
+
+## State after the Astra session
+
+Diaz's exact placement instruction was “ok pull up your placement one by one”. He then asked “cant you open it here” and answered “no” when asked if the image appeared inline. He gave no placement correction or approval. The remaining conversation concerned Codex image visibility.
+
+Only one placement draft was made, **1/8 Gajah Tunggal company film**, board i158. The served JPEG was verified byte-for-byte against the local draft.
+
+http://10.0.1.110:4100/board/files/20270101-170048-i158.jpg
+
+All new working files are under `/tmp/k5-logos.mwwdfi/`. No new script was saved. Inline Node used the Sharp module named above. `title.cjs` and the v2s are unchanged.
+
+- `GTC-review-025052-01.jpg` is i158. Use `gtc-seq/23.png` at 02:50.52, original 1920×1080, no crop. Sharp trim `Corporate_Logo.png` with defaults, decode raw RGBA, set RGB to 255 preserving alpha (white made by us), resize to 1040 px wide preserving aspect, encode PNG in memory, composite at left 440, top 40. JPEG quality 96, chroma 4:4:4. `GTC-check-01.jpg` is the 800 px wide check.
+- `gtc-three-review.jpg` is a local clean comparison, frames 18, 23 and 32 at 02:50.32, 02:50.52 and 02:50.88. My pick is 02:50.52 for clear separation and room below the lead car. Diaz has not picked a time. The recurrence scan is still outstanding.
+- `i157-review.jpg` is the downloaded v2 sheet. `i157-review-mini.jpg` and `gtc-seq-{0,20,40}-mini.jpg` are 700 px wide inspection copies.
+
+Next, wait for Diaz's verdict on i158 before showing Proving Ground aerial 2. Review one at a time. In Codex, give the direct board JPEG URL on its own line. No finals or new Orion files were made. On Diaz's final approval, report the film and filename to k1-orc via hc send. No hosted image tools or YouTube changes.

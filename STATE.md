@@ -22,7 +22,7 @@ As of 2027-01-01 WIB, handover checkpoint by `k1-orc` before a model update (pre
 
 ## Waiting on Diaz
 - Launch four: answer the claims logs where they touch the originals (with Brian); tell k4 where the private East Java deck is. (Version choice settled by D16; the GEEP nits lapse with it.)
-- Selected work: 5 clean 16:9 stills (JAL, Gajah Tunggal, Honda City, Ruth Garcia, Natur-E); go for kw-001.
+- Selected work: 5 clean 16:9 stills (JAL, Gajah Tunggal, Honda City, Ruth Garcia, Natur-E). Not blocking the kw-001 build.
 - AI-on-set A/B test: go for the two writer sessions.
 - Launch media (D14): homepage Play showreel source (R2 or YouTube) undecided; R2 bucket + `media.katawarnafilm.com` not yet requested from greybeard; point `REEL_MEDIA` (dom.js) and the no-JS link in `home.html` at R2 (website go needed); phone-on-4G test of the prototype passed 18 Nov (website HEAD-DEV); re-check once the loop is served from R2.
 - Commissioning: the first real editorial assignment.
@@ -34,13 +34,13 @@ As of 2027-01-01 WIB, handover checkpoint by `k1-orc` before a model update (pre
 None.
 
 - **Orion reels / YouTube task (Diaz 2027-01-01, STOPPED by Diaz mid-survey).** Ask: organize folders on Orion, cross-check against https://www.youtube.com/@KatawarnaFilm/videos, upload what's missing, pull from Drive what isn't on Orion. Done so far: read-only listing of Orion top level, `1. KWF Clients`, `4. Projects`, `6. KWF Reels` (~40 delivery masters + `KWF Reel 2026 - Graded Selects v01`), `10` (raw Kerry/OCBC). Nothing moved, created or deleted; no uploads; YouTube list not yet extracted. Open before resuming: which folder(s) to organize and to what scheme (dry-run manifest first); public vs unlisted per film (client films); how uploads happen (YouTube credentials must not go on kwf-web-dev without a go; Diaz may upload himself). Needs Diaz's restart instruction.
-- **Seats running:** k1-orc, k5-art (t22, kw-001 handoff done), k7-builder (t23, waiting for Diaz's `go kw-001`).
+- **Seats running:** k1-orc, k5-art (t22, kw-001 handoff done), k7-builder (t23, building kw-001).
 
 ## Access
 - **Orion** (raptor NFS, live company share) mounted read/write at `/mnt/nfs/Orion` on kwf-web-dev (greybeard c-068, Diaz's go, 2027-01-01). Rules: work on copies in our own folders; never move, rename or delete existing files there unless Diaz asks; nightly snapshot 00:00, 4 weeks; problems go to control/c1-gb at once.
 
 ## Open gos
-- **kw-001** Selected work build (`briefs/2026-12-30-kw-001-selected-work-build.md`): six on the homepage, /work/ hub with 16 entries, launch site only (`site/`), root `src/` untouched. Builder k7-builder, verify k9-qa. Awaiting Diaz's go in the builder's pane; commit needs its own go.
+- **kw-001** Selected work build (`briefs/2026-12-30-kw-001-selected-work-build.md`): six on the homepage, /work/ hub with 16 entries, launch site only (`site/`), root `src/` untouched. Builder k7-builder, verify k9-qa. Diaz gave the go in k7-builder's pane 2027-01-01; build in progress from website `9c73e16`. Commit needs its own go.
 
 ## To reconcile at commissioning (Producer)
 - Review Board contents and unanswered picks; the 25 Nov go-live that did not happen; service/About photos, redirects, showreel hosting; old audit rechecks.

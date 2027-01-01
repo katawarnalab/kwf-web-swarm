@@ -33,6 +33,9 @@ As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). T
 ## CD holds
 None.
 
+## Access
+- **Orion** (raptor NFS, live company share) mounted read/write at `/mnt/nfs/Orion` on kwf-web-dev (greybeard c-068, Diaz's go, 2027-01-01). Rules: work on copies in our own folders; never move, rename or delete existing files there unless Diaz asks; nightly snapshot 00:00, 4 weeks; problems go to control/c1-gb at once.
+
 ## Open gos
 - **kw-001** Selected work build (`briefs/2026-12-30-kw-001-selected-work-build.md`): six on the homepage, /work/ hub with 16 entries, launch site only (`site/`), root `src/` untouched. Builder k7-builder, verify k9-qa. Awaiting Diaz's go in the builder's pane; commit needs its own go.
 

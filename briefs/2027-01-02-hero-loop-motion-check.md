@@ -21,3 +21,5 @@ From k1-orc, on Diaz's order, 2027-01-02. Read-only: judge and report, change no
 **Limits.** Work in your own scratch folder. Client footage stays on our boxes, no outside services. Say what you measured, what you saw and what you infer. Say plainly what local tools cannot judge.
 
 **Report:** `reports/2027-01-02-hero-loop-motion-check.md`, verdict first, then one recommended fix. Then `hc send k1-orc "<verdict in two or three lines>"`. Same if you get stuck.
+
+**Stage 2 is open (Diaz, 2027-01-02):** yes to uploading the 30-second web loop to OpenAI through the `video-understanding` skill: the master and Diaz's HandBrake file only. Nothing else from Orion.

@@ -25,3 +25,14 @@ For each film note privately: what you watched (full, with sound or not), which 
 - Mahen, Memilih Berhenti `Yi-j-kM2x-M`.
 
 Put the three in a new file, `docs/copy/pages/youtube-synopses.md` in the website repo, for the review app. Leave the old two files as they are. Report with `hc send k1-orc '<summary>'`, then wait: Diaz reads the samples before the other films start. No changes to the live channel, no commits in the website repo.
+
+## Update, 2027-01-01: shorter, and in our voice (this wins over anything above)
+Diaz: "people who watch this just need to know what video is this right? it doesnt need to be told what it is." and "it needs to be from kwf's perspective".
+
+- One or two lines: what we made, for whom, and the idea if there is one. Body register in `knowledge/VOICE.md`.
+- Katawarna Film is speaking: "we", "our crew". Never "KWF" in public text.
+- No shot descriptions, no explaining the meaning, no selling.
+- "We" claims need proof. Say "we made" or "we shot" only where the job folder, credits or Diaz support it. Some jobs were only part of a film (QNB: the Indonesia sequence; Karihome: localisation). Role unclear: put it in the private notes as a question.
+- Music videos and Sudirman Worship: song, artist, our part. That can be the whole text.
+- Still watch each film with sound, so the facts are right.
+- Samples now: Giti ID. Buzz, Honda SENSING, OctaFX, Kaleb J "It's Only Me". Mahen can wait. Then stop for Diaz.

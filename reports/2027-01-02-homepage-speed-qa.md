@@ -59,3 +59,22 @@ Real phones and computers with a graphics card, Safari, Firefox, a real screen r
 
 ## State left behind
 No edits, commits or restarts in the website repo; its status and built files are unchanged. Only browsers I started were used; Diaz's `chrome-agents` tab was not touched. One slip: a scratch copy of mine briefly filled `/tmp` on `kwf-web-dev`. I removed it at once; all four previews answered normally afterwards.
+
+## Recheck (2027-01-02, after k1-orc's fixes)
+
+**PASS.** Findings 1 to 4 are fixed and nothing else broke. Finding 5 stays as it is, as agreed. Scope: the brief's Recheck section only.
+
+| Check | Result | Evidence |
+|---|---|---|
+| 1. Play and Stop | Pass | Full and light, 1440 and 390: mouse or touch, Enter, Space and Escape all stop the film and the loop returns. It replays after Escape. The video panel's own Play button now works. Scrolling away and the film ending still stop it |
+| 1. Focus | Pass | Goes to Stop on start. On stop it returns to Play showreel in the light version, and stays on the panel's button in the full one |
+| 1. Stop's look | Pass | White 44 px circle with a cross, top right, always visible |
+| 2. Everything still takes clicks | Pass | 1440: all 57 links, buttons and fields in the page body reachable. 390: 42 of 57, the same as the old version; the other 15 are photos in the sideways strip, out of view. Menu (1440), logo, theme, form typing and choices, footer link, contact bar, gallery film and photo viewer also tried |
+| 2. Nothing hidden takes clicks | Pass | No invisible link or button found under a grid of points down the whole page, both versions and sizes |
+| 3. Phone glows | Pass | The spots are gone. Close to the old version in both themes, at the top and at four points further down |
+| 4. Pictures | Pass | 16 new 1,280 px copies match their originals. None missing or too small on a phone at scale 3 or 1920 at scale 2, on the homepage and `/work/` |
+| 4. Errors and build | Pass | No page errors. Fresh bundle matches the served one; Hugo 49 pages; `check-public.mjs --final` passes |
+
+**Low, from the code, not blocking:** the phone glows use `color-mix()` inside the same `background` line as the haze (`style.css`, last block). A browser too old to know `color-mix()` (Safari before 16.2, Chrome before 111) would drop the whole line, so the headline would sit on the film without its haze. Writing the softened colours out directly would avoid it. Not tested in such a browser.
+
+Still untested, as before: real phones, Safari, Firefox, a real screen reader, and speed on a computer with a graphics card. The website repo was not edited.

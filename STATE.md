@@ -5,7 +5,7 @@ As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). T
 ## Now
 - **Launch four = originals (D16, 2026-12-30).** Launch versions are the pre-taste-merge `docs/insights/drafts/*.codex-agent-article-writer.md`. The 3 Insights pages already in the Hugo build (`site/content/insights/`: DXOMARK, UAE GEEP, permit guide) differ from those originals by 20-34 body lines each (not yet read line by line); Hon Chuan / factory filming is not in the Hugo build yet.
 - **Selected work (D17, 2026-12-30).** Diaz approved k5-art's proposal (`reports/2026-12-30-selected-work-shortlist.md`): a six-card homepage gallery (JAL, Gajah Tunggal, Honda City, UAE GEEP, Ruth Garcia, Natur-E), no pills, View all work leading to an expanded /work/. Diaz is pulling 5 clean stills; GEEP reuses its stage photo. Build is kw-001.
-- **Hero loop:** Diaz is cutting a cleaner background loop himself (2026-12-30).
+- **Hero loop:** Diaz has a new loop master (97 MB, 2027-01-01). Drop folder on kwf-web-dev: `~/incoming/loop/`; k1 encodes 1080/720/540 + WebP poster per D14 with ffmpeg (kw-002).
 - **AI-on-set A/B test** (`briefs/2026-12-12-ai-on-set-voice-test/`, k2-cd, Diaz-approved 2026-12-12): not run; needs Diaz's go for two fresh agy writer sessions.
 - Prototype :4000 up (vite preview, pid 1111 since 2026-12-22, build 2026-11-19); hero supers live = 1, 3, 5 (`src/copy.js`).
 - `knowledge/EDITORIAL-ROADMAP.md` has an uncommitted edit (+84 lines), presumably k4-editorial's; not reviewed by k1.
@@ -40,4 +40,5 @@ None.
 - Review Board contents and unanswered picks; the 25 Nov go-live that did not happen; service/About photos, redirects, showreel hosting; old audit rechecks.
 
 ## Rollback points
+- `kwf-web-dev` packages (kw-002, done 2027-01-01, Diaz's go in k1 pane): ffmpeg 7.1.6 installed via apt. Before-list `reports/2027-01-01-kw-002-pkgs-before.txt`; added packages `reports/2027-01-01-kw-002-pkgs-added.txt` (rollback: `sudo apt-get purge` that list).
 - Website: nothing changed.

@@ -1,6 +1,6 @@
 # YouTube channel against the website's film list
 
-k1-orc, 2027-01-01. Public channel listing (videos + Shorts tabs) against `GALLERY` in the website's `site/home/src/work.js` (kw-001 build in progress). Public films only; unlisted ones cannot be seen this way. The groups below are k1's proposal, not approved by Diaz.
+k1-orc, 2027-01-01. Public channel listing (videos + Shorts tabs) against `GALLERY` in the website's `site/home/src/work.js` (kw-001 build in progress). Public films only; unlisted ones cannot be seen this way. **Superseded by D18 (Diaz, 2027-01-01): best work only. Do not add the films below in bulk;** they remain only as a list of what is on the channel.
 
 Channel: 46 films. On the site: 12. Not on the site: 34.
 
@@ -18,7 +18,7 @@ Channel: 46 films. On the site: 12. Not on the site: 34.
 - Natur-E white (Comm) (1:01) https://www.youtube.com/watch?v=iHRQbgFk6eY
 - Telkomsel MyAds (Comm) (1:35) https://www.youtube.com/watch?v=NwASl3wCfxQ
 
-## Proposed: add to /work/ (12)
+## Not on the site: other films (12)
 - RUTH GARCIA - OH,CINTA! (3:01) https://www.youtube.com/watch?v=-i2Jq88B4I8
 - Mahen - Memilih Berhenti (4:10) https://www.youtube.com/watch?v=Yi-j-kM2x-M
 - Novia Bachmid - Ku Tutup Hatiku (Music Video) (4:49) https://www.youtube.com/watch?v=tsMut5fpwwU
@@ -32,7 +32,7 @@ Channel: 46 films. On the site: 12. Not on the site: 34.
 - Karihome Indonesia Localization (Comm) (1:01) https://www.youtube.com/watch?v=Y5a620M35cA
 - Jiwarga (Comm) (1:01) https://www.youtube.com/watch?v=TidIqD-VbBI
 
-## Proposed: one Sudirman Worship entry covering these (17)
+## Not on the site: Sudirman Worship (17)
 - Sudirman Worship X Yeshua Abraham - Tetap Setia (Music Video) (9:23) https://www.youtube.com/watch?v=SarVppdpJOU
 - Sudirman Worship X Yeshua Abraham - Tenang (Music Video) (4:46) https://www.youtube.com/watch?v=1YGYflKWFjs
 - Sudirman Worship - Kebaikanmu Tuhan (Music Video) (4:06) https://www.youtube.com/watch?v=BVRoTmH-Wh8
@@ -51,7 +51,7 @@ Channel: 46 films. On the site: 12. Not on the site: 34.
 - Sudirman Worship - Gunung Kudusmu (Music Video) (4:39) https://www.youtube.com/watch?v=YU00C2lUxMk
 - Sudirman Worship - Tetap Setia (Music Video) (5:14) https://www.youtube.com/watch?v=6zjA5Dh9jbc
 
-## Proposed: leave on YouTube only (5)
+## Not on the site: showreel, short pieces, BTS (5)
 - KATAWARNA FILM SHOW REEL 2023 (1:05) https://www.youtube.com/watch?v=YKQcGMi4g20
 - Honda Brio Launch Countdown Motion Graphics (Comm) (0:32) https://www.youtube.com/watch?v=c8feGHX-R1g
 - Honda Brio Music Project - Drive Your Dream BTS (Music Video) (3:28) https://www.youtube.com/watch?v=0Wbo4GJB6aY

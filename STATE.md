@@ -1,6 +1,6 @@
 # STATE
 
-As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). The Producer owns this file. Check the live repo and services before acting.
+As of 2027-01-01 WIB, handover checkpoint by `k1-orc` before a model update (previous checkpoint 2026-12-30). The Producer owns this file. Check the live repo and services before acting.
 
 ## Now
 - **Launch four = originals (D16, 2026-12-30).** Launch versions are the pre-taste-merge `docs/insights/drafts/*.codex-agent-article-writer.md`. The 3 Insights pages already in the Hugo build (`site/content/insights/`: DXOMARK, UAE GEEP, permit guide) differ from those originals by 20-34 body lines each (not yet read line by line); Hon Chuan / factory filming is not in the Hugo build yet.
@@ -32,6 +32,9 @@ As of 2026-12-30 WIB, checkpoint by `k1-orc` (previous checkpoint 2026-12-10). T
 
 ## CD holds
 None.
+
+- **Orion reels / YouTube task (Diaz 2027-01-01, STOPPED by Diaz mid-survey).** Ask: organize folders on Orion, cross-check against https://www.youtube.com/@KatawarnaFilm/videos, upload what's missing, pull from Drive what isn't on Orion. Done so far: read-only listing of Orion top level, `1. KWF Clients`, `4. Projects`, `6. KWF Reels` (~40 delivery masters + `KWF Reel 2026 - Graded Selects v01`), `10` (raw Kerry/OCBC). Nothing moved, created or deleted; no uploads; YouTube list not yet extracted. Open before resuming: which folder(s) to organize and to what scheme (dry-run manifest first); public vs unlisted per film (client films); how uploads happen (YouTube credentials must not go on kwf-web-dev without a go; Diaz may upload himself). Needs Diaz's restart instruction.
+- **Seats running:** k1-orc, k5-art (t22, kw-001 handoff done), k7-builder (t23, waiting for Diaz's `go kw-001`).
 
 ## Access
 - **Orion** (raptor NFS, live company share) mounted read/write at `/mnt/nfs/Orion` on kwf-web-dev (greybeard c-068, Diaz's go, 2027-01-01). Rules: work on copies in our own folders; never move, rename or delete existing files there unless Diaz asks; nightly snapshot 00:00, 4 weeks; problems go to control/c1-gb at once.
